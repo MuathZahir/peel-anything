@@ -1,0 +1,23 @@
+:root { --ink: #1d3834; --desk: #f1e6d5; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--desk); overscroll-behavior: none; }
+body { position: fixed; inset: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .3s; touch-action: pinch-zoom; }
+.ready #view { opacity: 1; }
+.unseen { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* a real button lies over each sticker for the keyboard and screen readers; the pointer goes straight through to the picture */
+#keys button { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; color: transparent; font-size: 1px; pointer-events: none; border-radius: 28%; }
+#keys button:focus { outline: none; }
+#keys button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px #fff, 0 0 0 8px #ffffffb0; }
+
+#tools { position: absolute; top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); display: flex; }
+#tools button { width: 44px; height: 44px; padding: 11px; border: 0; background: none; color: var(--ink); opacity: .7; transition: opacity .2s; cursor: pointer; }
+#tools button:hover, #tools button:focus-visible { opacity: 1; }
+#tools button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; border-radius: 10px; }
+#tools button[hidden] { display: none; }
+#tools svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#mute[aria-pressed="true"] .off, #mute[aria-pressed="false"] .on { display: none; }
+.sorry { position: absolute; left: 24px; right: 24px; bottom: 24px; margin: 0; text-align: center; font: 16px/1.5 ui-rounded, system-ui, sans-serif; color: var(--ink); }
+.plain #tools, .plain #keys { display: none; }
+@media (prefers-reduced-motion: reduce) { #view { transition: none; } }

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peel anything</title>
+<meta name="description" content="A sheet of six stickers. Take one by the edge.">
+<meta property="og:title" content="Peel anything">
+<meta property="og:description" content="A sheet of six stickers. Take one by the edge.">
+<meta property="og:image" content="https://muathzahir.github.io/peel-anything/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3e8d8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23df2f2b' d='M16 3a13 13 0 1 0 13 13H20a4 4 0 0 1-4-4z'/%3E%3Cpath fill='%23fff' stroke='%23b9b2a6' d='M16 3v9a4 4 0 0 0 4 4h9z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<h1 class="unseen">Peel anything</h1>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="keys" role="group" aria-label="Stickers"></div>
+<p id="say" class="unseen" role="status"></p>
+<div id="tools">
+  <button id="back" type="button" aria-label="Put every sticker back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12a7.500 7.500 0 1 0 2.600-5.700M4 3.800v4.200h4.200"/></svg></button>
+  <button id="mute" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="on" d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.700a7.500 7.500 0 0 1 0 10.600"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+</div>
+<noscript><p class="sorry">These stickers need JavaScript.</p></noscript>
+<script src="art.js"></script>
+<script src="peel.js"></script>
+<script src="table.js"></script>
+<script src="scene.js"></script>
+<script src="sound.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
